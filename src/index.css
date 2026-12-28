@@ -273,10 +273,6 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  writing-mode: vertical-rl;
-  font-family: 'Shippori Mincho', serif;
-  font-size: 40px;
-  letter-spacing: 0.4em;
   color: var(--vert-clair);
 }
 

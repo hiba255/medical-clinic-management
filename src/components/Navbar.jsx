@@ -20,8 +20,13 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-inner">
         <Link to="/" className="logo">
-          <span className="logo-mark">緑</span>
-          Clinique Midori
+          <span className="logo-mark">
+            {/* Petite croix medicale dessinee en SVG */}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 4v16M4 12h16" />
+            </svg>
+          </span>
+          Clinique Médicale
         </Link>
 
         <nav className="nav-links">

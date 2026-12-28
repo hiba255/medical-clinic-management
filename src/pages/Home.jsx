@@ -42,7 +42,13 @@ export default function Home() {
             <Link to="/medecins" className="btn">Voir nos médecins</Link>
           </div>
         </div>
-        <div className="hero-deco">緑の診療所</div>
+        <div className="hero-deco">
+          {/* Decoration : une croix medicale dans un cercle */}
+          <svg width="180" height="180" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1">
+            <circle cx="50" cy="50" r="44" />
+            <path d="M50 28v44M28 50h44" />
+          </svg>
+        </div>
       </section>
 
       <section>
