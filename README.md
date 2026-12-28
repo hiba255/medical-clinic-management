@@ -1,4 +1,4 @@
-# Clinique Midori — Projet MERN
+# Clinique Médicale — Projet MERN
 
 Application de gestion d'une clinique médicale : les patients consultent les médecins et prennent rendez-vous, l'administrateur gère les spécialités, les services, les médecins et confirme les rendez-vous.
 
