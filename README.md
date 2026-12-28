@@ -1,16 +1,44 @@
-# React + Vite
+# Clinique Midori — Projet MERN
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application de gestion d'une clinique médicale : les patients consultent les médecins et prennent rendez-vous, l'administrateur gère les spécialités, les services, les médecins et confirme les rendez-vous.
 
-Currently, two official plugins are available:
+## Technologies
+- **Back-end** : Node.js, Express, MongoDB (Mongoose), JWT, bcryptjs
+- **Front-end** : React (Vite), React Router, Redux Toolkit, Axios
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Les 6 modèles
+| Modèle | Relation |
+|---|---|
+| User (patient / admin) | |
+| Profile | 1:1 avec User |
+| Speciality | 1:N avec Doctor |
+| Doctor | N:N avec Service (tableau d'ObjectId + populate) |
+| Service | N:N avec Doctor |
+| Appointment | 1:N : un patient a plusieurs rendez-vous |
 
-## React Compiler
+## Lancer le projet en local
+```
+npm install
+cp .env.example .env      # puis remplir MONGO_URI et JWT_SECRET
+npm run server            # API sur http://localhost:5000
+npm run dev               # React sur http://localhost:5173
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Pour créer un administrateur : s'inscrire normalement, puis changer `role` en `admin` dans MongoDB Atlas.
 
-## Expanding the Oxlint configuration
+## Routes de l'API
+| Méthode | URL | Accès |
+|---|---|---|
+| POST | /api/users/register, /api/users/login | public |
+| GET | /api/users/me | connecté |
+| GET | /api/specialities, /api/services, /api/doctors (+ /:id) | public |
+| POST, PUT, DELETE | /api/specialities, /api/services, /api/doctors | admin |
+| GET, POST, PUT, DELETE | /api/profiles/me | connecté |
+| GET | /api/appointments/my-appointments | connecté |
+| POST | /api/appointments | connecté |
+| GET, PUT, DELETE | /api/appointments/:id | propriétaire ou admin |
+| GET | /api/appointments, /api/profiles, /api/users | admin |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Liens en ligne
+- Front-end (Vercel) : à compléter
+- API (Render) : à compléter
