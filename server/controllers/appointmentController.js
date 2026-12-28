@@ -65,7 +65,7 @@ export const createAppointment = async (req, res) => {
     }
 
     // Le medecin a-t-il deja un rendez-vous a cette date ? -> 409
-    const taken = await Appointment.findOne({ doctor, date });
+    const taken = await Appointment.findOne({ doctor, date, status: { $ne: 'annule' } });
     if (taken && taken.status !== 'annule') {
       return res.status(409).json({ message: 'Ce creneau est deja pris' });
     }
