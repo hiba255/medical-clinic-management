@@ -2,6 +2,10 @@
 
 Application de gestion d'une clinique médicale : les patients consultent les médecins et prennent rendez-vous, l'administrateur gère les spécialités, les services, les médecins et confirme les rendez-vous.
 
+## Liens en ligne
+- Front-end (Vercel) : https://medical-clinic-management-two.vercel.app
+- API (Render) : https://medical-clinic-management-98hk.onrender.com/api/health
+
 ## Technologies
 - **Back-end** : Node.js, Express, MongoDB (Mongoose), JWT, bcryptjs
 - **Front-end** : React (Vite), React Router, Redux Toolkit, Axios
@@ -38,7 +42,3 @@ Pour créer un administrateur : s'inscrire normalement, puis changer `role` en `
 | POST | /api/appointments | connecté |
 | GET, PUT, DELETE | /api/appointments/:id | propriétaire ou admin |
 | GET | /api/appointments, /api/profiles, /api/users | admin |
-
-## Liens en ligne
-- Front-end (Vercel) : à compléter
-- API (Render) : à compléter
