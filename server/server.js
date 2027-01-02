@@ -9,7 +9,7 @@ import specialityRoutes from './routes/specialityRoutes.js';
 import serviceRoutes from './routes/serviceRoutes.js';
 import doctorRoutes from './routes/doctorRoutes.js';
 import appointmentRoutes from './routes/appointmentRoutes.js';
-import aiRoutes from './routes/aiRoutes.js';
+
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -28,7 +28,7 @@ app.use('/api/specialities', specialityRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/doctors', doctorRoutes);
 app.use('/api/appointments', appointmentRoutes);
-app.use('/api/ai', aiRoutes);
+
 
 // Route de sante : pour verifier que l'API et la base fonctionnent
 app.get('/api/health', (req, res) => {
